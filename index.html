@@ -22,6 +22,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;padding
 .btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px;border:2px solid var(--navy)}
 .btn:hover{filter:brightness(1.15)}
 .btn.gold{background:var(--gold);color:#241a00;border-color:var(--gold)}
+.btn.off{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(.3)}
 .btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
 .hero{display:grid;gap:32px;align-items:center;padding:24px 0 56px}
 .hero h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
@@ -68,7 +69,7 @@ footer a{color:var(--mute)}
 <div class="w">
 <header class="top">
   <a class="brand" href="#"><img src="img/favicon.png" alt="">diamond3c</a>
-  <a class="btn line" href="https://app.diamond3c.com">Ouvrir l'application</a>
+  <span class="btn line off" aria-disabled="true">Bientôt disponible</span>
 </header>
 
 <div class="hero">
@@ -76,7 +77,7 @@ footer a{color:var(--mute)}
     <h1>Comprenez, apprenez et appliquez le <em>Diamond System</em></h1>
     <p class="lead">Le billard français 3 bandes, expliqué sur un vrai tapis, dans votre poche. Placez les billes, lisez les valeurs, calculez la visée, vérifiez le trajet.</p>
     <div class="cta">
-      <a class="btn gold" href="https://app.diamond3c.com">Essayer gratuitement</a>
+      <span class="btn gold off" aria-disabled="true">Bientôt disponible</span>
       <a class="btn line" href="#tarif">Voir la version complète</a>
     </div>
   </div>
@@ -116,7 +117,7 @@ footer a{color:var(--mute)}
         <li>Fonctions de base du Diamond System</li>
         <li>Sans compte, sans publicité</li>
       </ul>
-      <a class="btn line" href="https://app.diamond3c.com">Ouvrir l'application</a>
+      <span class="btn line off" aria-disabled="true">Bientôt disponible</span>
     </div>
     <div class="card pro">
       <span class="tag">Version complète</span>
@@ -128,7 +129,7 @@ footer a{color:var(--mute)}
         <li>Code d'activation reçu par e-mail</li>
       </ul>
       <!-- Remplacer # par le lien de paiement (Lemon Squeezy, Stripe...) -->
-      <a class="btn gold" href="#" id="buy">Acheter la version complète</a>
+      <span class="btn gold off" aria-disabled="true" id="buy">Bientôt disponible</span>
     </div>
   </div>
 </section>
@@ -140,7 +141,7 @@ footer a{color:var(--mute)}
 
 <section id="faq">
   <h2>Questions fréquentes</h2>
-  <details><summary>Faut-il installer quelque chose ?</summary><p>Non : ouvrez app.diamond3c.com dans votre navigateur. Sur iPhone, « Partager » puis « Sur l'écran d'accueil » crée une icône, et l'application fonctionne ensuite en plein écran, même sans réseau.</p></details>
+  <details><summary>Faut-il installer quelque chose ?</summary><p>Non : l'application s'ouvrira dans votre navigateur. Sur iPhone, « Partager » puis « Sur l'écran d'accueil » crée une icône, et l'application fonctionne ensuite en plein écran, même sans réseau.</p></details>
   <details><summary>Est-ce que ça marche sur Android et sur ordinateur ?</summary><p>Oui, dans tout navigateur récent. L'affichage est pensé pour un téléphone tenu à la verticale.</p></details>
   <details><summary>Le Diamond System, c'est quoi ?</summary><p>Une méthode du billard français 3 bandes qui attribue des valeurs aux bandes pour trouver où viser, par un simple calcul. diamond3c vous la montre sur un billard à l'échelle.</p></details>
   <details><summary>Comment je reçois ma version complète ?</summary><p>Après le paiement, un code d'activation vous est envoyé par e-mail ; vous le saisissez dans l'application.</p></details>
