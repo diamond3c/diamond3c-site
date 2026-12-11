@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>diamond3c – Comprendre et appliquer le Diamond System</title>
 <meta name="description" content="diamond3c : l'application pour comprendre, apprendre et appliquer le Diamond System du billard français 3 bandes. Valeurs de départ, d'arrivée, visée et trajet.">
-<link rel="icon" href="img/favicon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://diamond3c.com/">
 <meta property="og:title" content="diamond3c – Comprendre et appliquer le Diamond System">
 <meta property="og:description" content="Comprendre, apprendre et appliquer le Diamond System du billard 3 bandes, sur votre téléphone.">
-<meta property="og:image" content="https://diamond3c.com/img/logo.png">
+<meta property="og:image" content="https://diamond3c.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#f5f7fb;--card:#fff;--ink:#14203a;--mute:#56627a;--navy:#0d2a5e;--blue:#1f5fbf;--gold:#f5c518;--red:#d6203a;--line:#dde3ee}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1428;--card:#121d38;--ink:#eef2fb;--mute:#a7b2cb;--line:#25335a}}
@@ -16,12 +24,21 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .w{max-width:1040px;margin:0 auto;padding:0 20px}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.brand img{width:36px;height:36px;border-radius:9px}
+.brand img{width:40px;height:40px;border-radius:10px}
+.tools{display:flex;align-items:center;gap:14px}
+.lang{display:flex;gap:8px}
+.fl{width:24px;height:24px;border-radius:50%;border:1px solid #8c8c8c;padding:0;cursor:pointer;box-shadow:1px 2px 4px rgba(0,0,0,.3);opacity:.45;background-color:#fff;background-size:cover;background-position:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fl[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 2px var(--blue),1px 2px 4px rgba(0,0,0,.3)}
+.fl:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#fr{background-image:radial-gradient(circle at 35% 28%,rgba(255,255,255,.7) 0,rgba(255,255,255,0) 42%),radial-gradient(circle at 72% 85%,rgba(0,0,0,.30),rgba(0,0,0,0) 62%),linear-gradient(90deg,#1f3fa6 0 33.4%,#fff 33.4% 66.6%,#e1252d 66.6%)}
+#en{background-image:radial-gradient(circle at 35% 28%,rgba(255,255,255,.7) 0,rgba(255,255,255,0) 42%),radial-gradient(circle at 72% 85%,rgba(0,0,0,.30),rgba(0,0,0,0) 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0L60,30M60,0L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}
 .btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px;border:2px solid var(--navy)}
 .btn:hover{filter:brightness(1.15)}
 .btn.gold{background:var(--gold);color:#241a00;border-color:var(--gold)}
+.btn{white-space:nowrap}
+header.top .btn{padding:8px 14px;font-size:14px}
 .btn.off{opacity:.55;cursor:not-allowed;pointer-events:none;filter:grayscale(.3)}
 .btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
 .hero{display:grid;gap:32px;align-items:center;padding:24px 0 56px}
@@ -68,91 +85,174 @@ footer a{color:var(--mute)}
 <body>
 <div class="w">
 <header class="top">
-  <a class="brand" href="#"><img src="img/favicon.png" alt="">diamond3c</a>
-  <span class="btn line off" aria-disabled="true">Bientôt disponible</span>
+  <a class="brand" href="#"><img src="img/logo.png" alt="" width="40" height="40">diamond3c</a>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button class="fl" id="fr" type="button" aria-label="Français" title="Français" aria-pressed="true"></button>
+      <button class="fl" id="en" type="button" aria-label="English" title="English" aria-pressed="false"></button>
+    </div>
+    <span class="btn line off buy-off" aria-disabled="true" data-i="soon">Bientôt disponible</span>
+  </div>
 </header>
 
 <div class="hero">
   <div>
-    <h1>Comprenez, apprenez et appliquez le <em>Diamond System</em></h1>
-    <p class="lead">Le billard français 3 bandes, expliqué sur un vrai tapis, dans votre poche. Placez les billes, lisez les valeurs, calculez la visée, vérifiez le trajet.</p>
+    <h1 data-i="h1">Comprenez, apprenez et appliquez le <em>Diamond System</em></h1>
+    <p class="lead" data-i="lead">Le billard français 3 bandes, expliqué sur un vrai tapis, dans votre poche. Placez les billes, lisez les valeurs, calculez la visée, vérifiez le trajet.</p>
     <div class="cta">
-      <span class="btn gold off" aria-disabled="true">Bientôt disponible</span>
-      <a class="btn line" href="#tarif">Voir la version complète</a>
+      <span class="btn gold off buy-off" aria-disabled="true" data-i="soon">Bientôt disponible</span>
+      <a class="btn line" href="#tarif" data-i="seefull">Voir la version complète</a>
     </div>
   </div>
-  <div class="shot"><img class="phone" src="img/capture-3.jpg" alt="Capture de l'application diamond3c : table de billard avec valeurs de départ, d'arrivée, visée et trajet" width="270" height="585"></div>
+  <div class="shot"><img class="phone" src="img/capture-3.jpg" alt="Capture de l'application diamond3c : table de billard avec valeurs de départ, d'arrivée, visée et trajet" data-ia="alt3" width="270" height="585"></div>
 </div>
 
 <section id="methode">
-  <h2>Trois étapes pour maîtriser le système</h2>
-  <p class="sub">diamond3c suit la méthode du Diamond System : on lit des valeurs sur les bandes, et une simple soustraction donne le point de visée.</p>
+  <h2 data-i="m_h">Trois étapes pour maîtriser le système</h2>
+  <p class="sub" data-i="m_sub">diamond3c suit la méthode du Diamond System : on lit des valeurs sur les bandes, et une simple soustraction donne le point de visée.</p>
   <div class="three">
-    <div class="card"><div class="n">1</div><h3>Comprendre</h3><p>Déplacez la bille rouge (arrivée) et la bille jaune (départ) : les valeurs et les diagonales se placent toutes seules sur les bandes du billard.</p></div>
-    <div class="card"><div class="n">2</div><h3>Apprendre</h3><p>Visée = départ − arrivée. Le calcul est affiché dans le bouton blanc, pour voir d'où vient chaque chiffre et le retenir.</p></div>
-    <div class="card"><div class="n">3</div><h3>Appliquer</h3><p>Placez la bille blanche, lisez le trajet en 3 bandes et reproduisez-le sur votre table. Il suffit de quelques secondes avant le coup.</p></div>
+    <div class="card"><div class="n">1</div><h3 data-i="c1h">Comprendre</h3><p data-i="c1p">Déplacez la bille rouge (arrivée) et la bille jaune (départ) : les valeurs et les diagonales se placent toutes seules sur les bandes du billard.</p></div>
+    <div class="card"><div class="n">2</div><h3 data-i="c2h">Apprendre</h3><p data-i="c2p">Visée = départ − arrivée. Le calcul est affiché dans le bouton blanc, pour voir d'où vient chaque chiffre et le retenir.</p></div>
+    <div class="card"><div class="n">3</div><h3 data-i="c3h">Appliquer</h3><p data-i="c3p">Placez la bille blanche, lisez le trajet en 3 bandes et reproduisez-le sur votre table. Il suffit de quelques secondes avant le coup.</p></div>
   </div>
 </section>
 
 <section id="captures">
-  <h2>L'application en images</h2>
-  <p class="sub">Un billard au bon format, des couleurs claires, trois boutons. Pas de compte, pas de publicité.</p>
+  <h2 data-i="s_h">L'application en images</h2>
+  <p class="sub" data-i="s_sub">Un billard au bon format, des couleurs claires, trois boutons. Pas de compte, pas de publicité.</p>
   <div class="shots">
-    <figure><img class="phone" loading="lazy" src="img/capture-1.jpg" alt="Billard seul avec les billes" width="230" height="498"><figcaption><b>Le billard</b>Rouge, jaune et blanche à déplacer</figcaption></figure>
-    <figure><img class="phone" loading="lazy" src="img/capture-2.jpg" alt="Valeurs d'arrivée et de départ affichées sur les bandes" width="230" height="498"><figcaption><b>Les valeurs</b>Arrivée et départ sur les bandes, avec les diagonales</figcaption></figure>
-    <figure><img class="phone" loading="lazy" src="img/capture-3.jpg" alt="Visée et trajet de la bille blanche" width="230" height="498"><figcaption><b>La visée</b>Le calcul et le trajet de la blanche</figcaption></figure>
-    <figure><img class="phone" loading="lazy" src="img/capture-4.jpg" alt="Page d'information avec mode d'emploi et limites du système" width="230" height="498"><figcaption><b>Le mode d'emploi</b>Les règles et les limites du système</figcaption></figure>
+    <figure><img class="phone" loading="lazy" src="img/capture-1.jpg" alt="Billard seul avec les billes" data-ia="alt1" width="230" height="498"><figcaption><b data-i="f1b">Le billard</b><span data-i="f1t">Rouge, jaune et blanche à déplacer</span></figcaption></figure>
+    <figure><img class="phone" loading="lazy" src="img/capture-2.jpg" alt="Valeurs d'arrivée et de départ affichées sur les bandes" data-ia="alt2" width="230" height="498"><figcaption><b data-i="f2b">Les valeurs</b><span data-i="f2t">Arrivée et départ sur les bandes, avec les diagonales</span></figcaption></figure>
+    <figure><img class="phone" loading="lazy" src="img/capture-3.jpg" alt="Visée et trajet de la bille blanche" data-ia="alt3b" width="230" height="498"><figcaption><b data-i="f3b">La visée</b><span data-i="f3t">Le calcul et le trajet de la blanche</span></figcaption></figure>
+    <figure><img class="phone" loading="lazy" src="img/capture-4.jpg" alt="Page d'information avec mode d'emploi et limites du système" data-ia="alt4" width="230" height="498"><figcaption><b data-i="f4b">Le mode d'emploi</b><span data-i="f4t">Les règles et les limites du système</span></figcaption></figure>
   </div>
 </section>
 
 <section id="tarif">
-  <h2>Essayez, puis débloquez tout</h2>
-  <p class="sub">Un achat unique, sans abonnement.</p>
+  <h2 data-i="t_h">Essayez, puis débloquez tout</h2>
+  <p class="sub" data-i="t_sub">Un achat unique, sans abonnement.</p>
   <div class="cols">
     <div class="card">
-      <h3>Version gratuite</h3>
+      <h3 data-i="free_h">Version gratuite</h3>
       <div class="price">0 €</div>
       <ul class="ok">
-        <li>Pour découvrir le principe</li>
-        <li>Fonctions de base du Diamond System</li>
-        <li>Sans compte, sans publicité</li>
+        <li data-i="free1">3 essais complets pour découvrir l'application</li>
+        <li data-i="free2">Toutes les fonctions pendant l'essai</li>
+        <li data-i="free3">Sans compte, sans publicité</li>
       </ul>
-      <span class="btn line off" aria-disabled="true">Bientôt disponible</span>
+      <span class="btn line off buy-off" aria-disabled="true" data-i="soon">Bientôt disponible</span>
     </div>
     <div class="card pro">
-      <span class="tag">Version complète</span>
-      <h3>diamond3c complet</h3>
-      <div class="price">6,99 € <small>paiement unique</small></div>
+      <span class="tag" data-i="full_tag">Version complète</span>
+      <h3 data-i="full_h">diamond3c complet</h3>
+      <div class="price"><span data-i="price">6,99 €</span> <small data-i="once">paiement unique</small></div>
       <ul class="ok">
-        <li>Toutes les fonctions débloquées</li>
-        <li>Mises à jour futures incluses</li>
-        <li>Code d'activation reçu par e-mail</li>
+        <li data-i="full1">Toutes les fonctions débloquées</li>
+        <li data-i="full2">Mises à jour futures incluses</li>
+        <li data-i="full3">Déblocage automatique après le paiement</li>
       </ul>
-      <!-- Remplacer # par le lien de paiement (Lemon Squeezy, Stripe...) -->
-      <span class="btn gold off" aria-disabled="true" id="buy">Bientôt disponible</span>
+      <span class="btn gold off buy-off" aria-disabled="true" id="buy" data-i="soon">Bientôt disponible</span>
     </div>
   </div>
 </section>
 
 <section id="limites">
-  <h2>Bon à savoir</h2>
-  <div class="note"><b>Le Diamond System a ses limites.</b> Il fonctionne si l'attaque va de la grande bande vers la petite bande, et si la valeur de départ est supérieure ou égale à la valeur d'arrivée. Attaquez la bille blanche toujours au centre, avec le maximum de bon effet latéral.</div>
+  <h2 data-i="l_h">Bon à savoir</h2>
+  <div class="note" data-i="l_note"><b>Le Diamond System a ses limites.</b> Il fonctionne si l'attaque va de la grande bande vers la petite bande, et si la valeur de départ est supérieure ou égale à la valeur d'arrivée. Attaquez la bille blanche toujours au centre, avec le maximum de bon effet latéral. C'est un système théorique, les points proposés sont indicatifs et restent à l'appréciation du joueur.</div>
 </section>
 
 <section id="faq">
-  <h2>Questions fréquentes</h2>
-  <details><summary>Faut-il installer quelque chose ?</summary><p>Non : l'application s'ouvrira dans votre navigateur. Sur iPhone, « Partager » puis « Sur l'écran d'accueil » crée une icône, et l'application fonctionne ensuite en plein écran, même sans réseau.</p></details>
-  <details><summary>Est-ce que ça marche sur Android et sur ordinateur ?</summary><p>Oui, dans tout navigateur récent. L'affichage est pensé pour un téléphone tenu à la verticale.</p></details>
-  <details><summary>Le Diamond System, c'est quoi ?</summary><p>Une méthode du billard français 3 bandes qui attribue des valeurs aux bandes pour trouver où viser, par un simple calcul. diamond3c vous la montre sur un billard à l'échelle.</p></details>
-  <details><summary>Comment je reçois ma version complète ?</summary><p>Après le paiement, un code d'activation vous est envoyé par e-mail ; vous le saisissez dans l'application.</p></details>
+  <h2 data-i="q_h">Questions fréquentes</h2>
+  <details><summary data-i="q1">Faut-il installer quelque chose ?</summary><p data-i="a1">Non : l'application s'ouvrira dans votre navigateur. Sur iPhone, « Partager » puis « Sur l'écran d'accueil » crée une icône, et l'application fonctionne ensuite en plein écran, même sans réseau.</p></details>
+  <details><summary data-i="q2">Est-ce que ça marche sur Android, sur tablette et sur ordinateur ?</summary><p data-i="a2">Oui, dans tout navigateur récent. L'affichage est pensé pour un téléphone ou une tablette tenus à la verticale, comme un billard.</p></details>
+  <details><summary data-i="q3">Le Diamond System, c'est quoi ?</summary><p data-i="a3">Une méthode du billard français 3 bandes qui attribue des valeurs aux bandes pour trouver où viser, par un simple calcul. diamond3c vous la montre sur un billard à l'échelle.</p></details>
+  <details><summary data-i="q4">Comment je reçois ma version complète ?</summary><p data-i="a4">Après le paiement, vous revenez dans l'application : elle se débloque automatiquement et vous donne un code d'activation à conserver, pour la retrouver sur un autre appareil.</p></details>
 </section>
 </div>
 
 <footer>
 <div class="w">
-  <p><b>diamond3c</b> – Copyright diamond3c. Le Diamond System est une méthode de billard libre : diamond3c est un outil pédagogique indépendant, sans lien avec une fédération.</p>
-  <p><a href="mentions.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgv.html">CGV</a></p>
+  <p data-i="foot1"><b>diamond3c</b> – Copyright diamond3c. Le Diamond System est une méthode de billard libre : diamond3c est un outil pédagogique indépendant, sans lien avec une fédération.</p>
+  <p><a href="mentions.html" data-i="lnk1">Mentions légales</a> · <a href="confidentialite.html" data-i="lnk2">Confidentialité</a> · <a href="cgv.html" data-i="lnk3">CGV</a></p>
 </div>
 </footer>
+
+<script>
+/* ===== À compléter quand le SIRET et le compte Stripe seront prêts =====
+   1. Créez le lien de paiement dans Stripe (Payment Link) et collez-le entre les guillemets de BUY_URL.
+   2. Tant que BUY_URL est vide, tous les boutons restent sur « Bientôt disponible ». */
+var BUY_URL="";            // ex. "https://buy.stripe.com/xxxxxxxx"
+
+(function(){
+var EN={
+soon:"Coming soon",
+h1:"Understand, learn and apply the <em>Diamond System</em>",
+lead:"French three-cushion billiards, explained on a real table, in your pocket. Place the balls, read the values, work out the aim, check the path.",
+seefull:"See the full version",
+m_h:"Three steps to master the system",
+m_sub:"diamond3c follows the Diamond System method: you read values on the rails, and a simple subtraction gives you the aiming point.",
+c1h:"Understand",c1p:"Move the red ball (arrival) and the yellow ball (start): the values and diagonals place themselves on the rails of the table.",
+c2h:"Learn",c2p:"Aim = start − arrival. The calculation is shown in the white button, so you can see where each number comes from and remember it.",
+c3h:"Apply",c3p:"Place the white ball, read the three-cushion path and reproduce it on your own table. It only takes a few seconds before the shot.",
+s_h:"The app in pictures",s_sub:"A table in the right format, clear colours, three buttons. No account, no ads.",
+f1b:"The table",f1t:"Red, yellow and white balls to move",
+f2b:"The values",f2t:"Arrival and start values on the rails, with the diagonals",
+f3b:"The aim",f3t:"The calculation and the white ball's path",
+f4b:"The instructions",f4t:"The rules and the limits of the system",
+t_h:"Try it, then unlock everything",t_sub:"A one-time purchase, no subscription.",
+free_h:"Free version",free1:"3 full trials to discover the app",free2:"All features during the trial",free3:"No account, no ads",
+full_tag:"Full version",full_h:"diamond3c full version",price:"€6.99",once:"one-time payment",
+full1:"All features unlocked",full2:"Future updates included",full3:"Unlocks automatically after payment",
+l_h:"Good to know",
+l_note:"<b>The Diamond System has its limits.</b> It works if the attack goes from the long rail towards the short rail, and if the start value is greater than or equal to the arrival value. Always hit the cue ball in the centre, with the maximum of side spin on the right side. It is a theoretical system: the points shown are indicative and remain at the player's discretion.",
+q_h:"Frequently asked questions",
+q1:"Do I need to install anything?",a1:"No: the app opens in your browser. On iPhone, “Share” then “Add to Home Screen” creates an icon, and the app then runs full screen, even without a network.",
+q2:"Does it work on Android, tablets and computers?",a2:"Yes, in any recent browser. The display is designed for a phone or tablet held upright, like a billiard table.",
+q3:"What is the Diamond System?",a3:"A French three-cushion billiards method that gives values to the rails to find where to aim, with a simple calculation. diamond3c shows it to you on a scale table.",
+q4:"How do I get the full version?",a4:"After payment you come back to the app: it unlocks automatically and gives you an activation code to keep, so you can use it on another device.",
+foot1:"<b>diamond3c</b> – Copyright diamond3c. The Diamond System is a free billiards method: diamond3c is an independent teaching tool, with no link to any federation.",
+lnk1:"Legal notice (French)",lnk2:"Privacy (French)",lnk3:"Terms (French)"
+};
+var ALT={
+alt3:["Capture de l'application diamond3c : table de billard avec valeurs de départ, d'arrivée, visée et trajet","Screenshot of the diamond3c app: billiard table with start and arrival values, aim and path"],
+alt1:["Billard seul avec les billes","The table with the balls"],
+alt2:["Valeurs d'arrivée et de départ affichées sur les bandes","Arrival and start values shown on the rails"],
+alt3b:["Visée et trajet de la bille blanche","Aim and path of the white ball"],
+alt4:["Page d'information avec mode d'emploi et limites du système","Information sheet with instructions and limits of the system"]
+};
+var META={
+fr:{title:"diamond3c – Comprendre et appliquer le Diamond System",desc:"diamond3c : l'application pour comprendre, apprendre et appliquer le Diamond System du billard français 3 bandes. Valeurs de départ, d'arrivée, visée et trajet.",ogd:"Comprendre, apprendre et appliquer le Diamond System du billard 3 bandes, sur votre téléphone."},
+en:{title:"diamond3c – Understand and apply the Diamond System",desc:"diamond3c: the app to understand, learn and apply the Diamond System of French three-cushion billiards. Start and arrival values, aim and path.",ogd:"Understand, learn and apply the Diamond System of three-cushion billiards, on your phone."}
+};
+var els=[].slice.call(document.querySelectorAll("[data-i]"));
+var fr=els.map(function(e){return e.innerHTML});
+var imgs=[].slice.call(document.querySelectorAll("[data-ia]"));
+function setMeta(sel,v){var m=document.querySelector(sel);if(m)m.setAttribute("content",v)}
+function apply(l){
+ els.forEach(function(e,i){var k=e.getAttribute("data-i");e.innerHTML=(l==="en"&&EN[k]!=null)?EN[k]:fr[i]});
+ imgs.forEach(function(im){var a=ALT[im.getAttribute("data-ia")];if(a)im.alt=l==="en"?a[1]:a[0]});
+ document.documentElement.lang=l;
+ document.title=META[l].title;
+ setMeta('meta[name="description"]',META[l].desc);
+ setMeta('meta[property="og:title"]',META[l].title);
+ setMeta('meta[property="og:description"]',META[l].ogd);
+ document.getElementById("fr").setAttribute("aria-pressed",l==="fr");
+ document.getElementById("en").setAttribute("aria-pressed",l==="en");
+ liveButtons(l);
+}
+function liveButtons(l){
+ if(!BUY_URL)return;
+ var b=document.getElementById("buy");
+ if(b&&b.tagName==="SPAN"){var a=document.createElement("a");a.id="buy";a.className="btn gold";a.href=BUY_URL;a.rel="noopener";b.parentNode.replaceChild(a,b);b=a}
+ if(b)b.textContent=l==="en"?"Buy – €6.99":"Acheter – 6,99 €";
+}
+function save(l){try{localStorage.setItem("d3c-lang",l)}catch(_){}}
+function load(){var l=null;try{l=localStorage.getItem("d3c-lang")}catch(_){}
+ if(l!=="fr"&&l!=="en"){l=((navigator.language||"fr").slice(0,2)==="fr")?"fr":"en"}return l}
+document.getElementById("fr").addEventListener("click",function(){save("fr");apply("fr")});
+document.getElementById("en").addEventListener("click",function(){save("en");apply("en")});
+apply(load());
+})();
+</script>
 </body>
 </html>
