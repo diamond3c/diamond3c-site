@@ -140,7 +140,7 @@ footer a{color:var(--mute)}
         <li data-i="free2">Toutes les fonctions pendant l'essai</li>
         <li data-i="free3">Sans compte, sans publicité</li>
       </ul>
-      <span class="btn line off buy-off" aria-disabled="true" data-i="soon">Bientôt disponible</span>
+      <span class="btn line off buy-off try" aria-disabled="true" data-i="soon">Bientôt disponible</span>
     </div>
     <div class="card pro">
       <span class="tag" data-i="full_tag">Version complète</span>
@@ -181,7 +181,8 @@ footer a{color:var(--mute)}
 /* ===== À compléter quand le SIRET et le compte Stripe seront prêts =====
    1. Créez le lien de paiement dans Stripe (Payment Link) et collez-le entre les guillemets de BUY_URL.
    2. Tant que BUY_URL est vide, tous les boutons restent sur « Bientôt disponible ». */
-var BUY_URL="";            // ex. "https://buy.stripe.com/xxxxxxxx"
+var BUY_URL="https://buy.stripe.com/test_aFa28s4oH6wc0eF59Mb7y00";   // lien de TEST : à remplacer par le lien réel avant l'ouverture
+var APP_URL="https://app.diamond3c.com/";
 
 (function(){
 var EN={
@@ -229,8 +230,9 @@ var fr=els.map(function(e){return e.innerHTML});
 var imgs=[].slice.call(document.querySelectorAll("[data-ia]"));
 function setMeta(sel,v){var m=document.querySelector(sel);if(m)m.setAttribute("content",v)}
 function apply(l){
- els.forEach(function(e,i){var k=e.getAttribute("data-i");e.innerHTML=(l==="en"&&EN[k]!=null)?EN[k]:fr[i]});
- imgs.forEach(function(im){var a=ALT[im.getAttribute("data-ia")];if(a)im.alt=l==="en"?a[1]:a[0]});
+ els.forEach(function(e,i){if(!e.isConnected)return;var k=e.getAttribute("data-i");e.innerHTML=(l==="en"&&EN[k]!=null)?EN[k]:fr[i]});
+ imgs.forEach(function(im){var a=ALT[im.getAttribute("data-ia")];if(a)im.alt=l==="en"?a[1]:a[0];
+  var src=im.getAttribute("src");if(/capture-\d/.test(src))im.setAttribute("src",src.replace(/capture-(\d)(-en)?\.jpg/,"capture-$1"+(l==="en"?"-en":"")+".jpg"))});
  document.documentElement.lang=l;
  document.title=META[l].title;
  setMeta('meta[name="description"]',META[l].desc);
@@ -242,9 +244,13 @@ function apply(l){
 }
 function liveButtons(l){
  if(!BUY_URL)return;
- var b=document.getElementById("buy");
- if(b&&b.tagName==="SPAN"){var a=document.createElement("a");a.id="buy";a.className="btn gold";a.href=BUY_URL;a.rel="noopener";b.parentNode.replaceChild(a,b);b=a}
- if(b)b.textContent=l==="en"?"Buy – €6.99":"Acheter – 6,99 €";
+ [].slice.call(document.querySelectorAll(".buy-off")).forEach(function(b){
+  var tryIt=b.classList.contains("try");
+  if(b.tagName==="SPAN"){var a=document.createElement("a");if(b.id)a.id=b.id;
+   a.className=b.className.replace(/\boff\b/,"").replace(/\s+/g," ");
+   a.href=tryIt?APP_URL:BUY_URL;a.rel="noopener";b.parentNode.replaceChild(a,b);b=a}
+  b.textContent=tryIt?(l==="en"?"Try for free":"Essayer gratuitement"):(l==="en"?"Buy – €6.99":"Acheter – 6,99 €");
+ });
 }
 function save(l){try{localStorage.setItem("d3c-lang",l)}catch(_){}}
 function load(){var l=null;try{l=localStorage.getItem("d3c-lang")}catch(_){}
