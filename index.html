@@ -145,7 +145,7 @@ footer a{color:var(--mute)}
     <div class="card pro">
       <span class="tag" data-i="full_tag">Version complète</span>
       <h3 data-i="full_h">diamond3c complet</h3>
-      <div class="price"><span data-i="price">6,99 €</span> <small data-i="once">paiement unique</small></div>
+      <div class="price"><span data-i="price">5,99 €</span> <small data-i="once">paiement unique</small></div>
       <ul class="ok">
         <li data-i="full1">Toutes les fonctions débloquées</li>
         <li data-i="full2">Mises à jour futures incluses</li>
@@ -202,7 +202,7 @@ f3b:"The aim",f3t:"The calculation and the white ball's path",
 f4b:"The instructions",f4t:"The rules and the limits of the system",
 t_h:"Try it, then unlock everything",t_sub:"A one-time purchase, no subscription.",
 free_h:"Free version",free1:"3 full trials to discover the app",free2:"All features during the trial",free3:"No account, no ads",
-full_tag:"Full version",full_h:"diamond3c full version",price:"€6.99",once:"one-time payment",
+full_tag:"Full version",full_h:"diamond3c full version",price:"€5.99",once:"one-time payment",
 full1:"All features unlocked",full2:"Future updates included",full3:"Unlocks automatically after payment",
 l_h:"Good to know",
 l_note:"<b>The Diamond System has its limits.</b> It works if the attack goes from the long rail towards the short rail, and if the start value is greater than or equal to the arrival value. Always hit the cue ball in the centre, with the maximum of side spin on the right side. It is a theoretical system: the points shown are indicative and remain at the player's discretion.",
@@ -249,7 +249,7 @@ function liveButtons(l){
   if(b.tagName==="SPAN"){var a=document.createElement("a");if(b.id)a.id=b.id;
    a.className=b.className.replace(/\boff\b/,"").replace(/\s+/g," ");
    a.href=tryIt?APP_URL:BUY_URL;a.rel="noopener";b.parentNode.replaceChild(a,b);b=a}
-  b.textContent=tryIt?(l==="en"?"Try for free":"Essayer gratuitement"):(l==="en"?"Buy – €6.99":"Acheter – 6,99 €");
+  b.textContent=tryIt?(l==="en"?"Try for free":"Essayer gratuitement"):(l==="en"?"Buy – €5.99":"Acheter – 5,99 €");
  });
 }
 function save(l){try{localStorage.setItem("d3c-lang",l)}catch(_){}}
